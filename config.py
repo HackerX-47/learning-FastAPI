@@ -1,0 +1,25 @@
+# config.py is used to keep application-wide configuration in one place
+# Suppose your application needs:
+# - Database URL
+# - JWT secret key
+# - JWT algorithm
+# - Token expiration time
+# - Other environment-specific settings
+# Instead of writing these values in multiple files, you centralize them in config.py.
+
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+    )
+
+    secret_key: SecretStr
+    algorithm:  str = "HS256"
+    access_token_expire_minutes: int = 30
+
+
+settings = Settings()  # type: ignore[call-arg] # Loaded from .env file
