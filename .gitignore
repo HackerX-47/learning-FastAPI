@@ -1,0 +1,251 @@
+
+# ==========================================
+# PYTHON
+# ==========================================
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.py[cod].*
+*.so
+
+# Python build artifacts
+build/
+dist/
+wheels/
+*.egg-info/
+.eggs/
+*.egg
+MANIFEST
+
+# Python packaging
+pip-wheel-metadata/
+share/python-wheels/
+.python-version
+
+# ==========================================
+# VIRTUAL ENVIRONMENTS
+# ==========================================
+
+venv/
+env/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+.python-env/
+
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+
+.env
+.env.*
+!.env.example
+!.env.sample
+
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+service-account*.json
+
+# ==========================================
+# IDEs & EDITORS
+# ==========================================
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+
+# PyCharm / IntelliJ
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Linux
+.directory
+.nfs*
+
+# ==========================================
+# TESTING & COVERAGE
+# ==========================================
+
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+test-results/
+coverage.xml
+nosetests.xml
+junit.xml
+
+# ==========================================
+# TYPE CHECKERS & LINTERS
+# ==========================================
+
+.mypy_cache/
+.dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+.pyright/
+
+# ==========================================
+# LOGS & TEMPORARY FILES
+# ==========================================
+
+*.log
+logs/
+log/
+*.tmp
+*.temp
+*.bak
+*.old
+*.orig
+*.rej
+.cache/
+tmp/
+temp/
+
+# ==========================================
+# JUPYTER NOTEBOOKS
+# ==========================================
+
+.ipynb_checkpoints/
+profile/
+*.nbconvert.ipynb
+
+# ==========================================
+# DATABASES & DATA FILES
+# ==========================================
+
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.sqlite-journal
+
+# Data files (review before enabling)
+# data/
+# datasets/
+# *.csv
+# *.xlsx
+# *.parquet
+# *.pkl
+
+# ==========================================
+# WEB FRAMEWORKS
+# ==========================================
+
+# Django
+*.pot
+local_settings.py
+db.sqlite3
+media/
+staticfiles/
+
+# Flask
+instance/
+
+# FastAPI / Uvicorn
+# No additional exclusions required by default.
+
+# ==========================================
+# ASYNC / TASK QUEUES
+# ==========================================
+
+celerybeat-schedule
+celerybeat.pid
+
+# ==========================================
+# DOCUMENTATION
+# ==========================================
+
+docs/_build/
+site/
+
+# ==========================================
+# DISTRIBUTIONS & PACKAGING
+# ==========================================
+
+pip-log.txt
+pip-delete-this-directory.txt
+poetry.toml
+pdm.lock.bak
+
+# ==========================================
+# DOCKER & CONTAINERS
+# ==========================================
+
+# Local overrides (keep templates tracked)
+docker-compose.override.yml
+.docker/
+
+# ==========================================
+# CLOUD & DEPLOYMENT
+# ==========================================
+
+.serverless/
+.aws-sam/
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# ==========================================
+# MISCELLANEOUS
+# ==========================================
+
+*.class
+*.jar
+*.war
+*.zip
+*.tar
+*.gz
+*.7z
+*.rar
+
+# Local configuration
+local_config.py
+config.local.py
+
+# Generated files
+generated/
+artifacts/
