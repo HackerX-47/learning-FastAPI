@@ -9,13 +9,17 @@
 
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parent
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=BASE_DIR/".env",
         env_file_encoding="utf-8",
     )
+
+    database_url: str
 
     secret_key: SecretStr
     algorithm:  str = "HS256"

@@ -1,5 +1,4 @@
-# Password Reset - Email, Tokens, and Background Tasks
-# aiosmtplib -- asynchronous version of smtplib
+# PostgreSQL and Alembic - Database Migrations for Production
 
 from typing import Annotated
 
@@ -17,15 +16,12 @@ from fastapi.exception_handlers import http_exception_handler, request_validatio
 from routers import posts, users
 
 import models
-from database import Base, engine, get_db
+from database import engine, get_db
 from config import settings
 
 
 @asynccontextmanager           
 async def lifespan(_app: FastAPI):
-    # Startup
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
     yield
     # Shutdown
     await engine.dispose()

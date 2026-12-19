@@ -1,5 +1,5 @@
 [project]
-name = "vid-14"
+name = "vid-15"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -10,7 +10,7 @@ requires-python = ">=3.14"
 dependencies = []
 
 [project.scripts]
-vid-14 = "vid_14:main"
+vid-15 = "vid_15:main"
 
 [build-system]
 requires = ["uv_build>=0.13.3,<0.14.0"]
