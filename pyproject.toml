@@ -1,0 +1,37 @@
+[project]
+name = "vid-18"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "HackerX-47", email = "omkar121207@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "aiosmtplib>=5.1.0",
+    "aiosqlite>=0.22.1",
+    "alembic>=1.18.4",
+    "boto3>=1.42.83",
+    "fastapi[standard]>=0.128.0",
+    "greenlet>=3.3.0",
+    "opentelemetry-api<1.46",
+    "pillow>=12.1.1",
+    "psycopg[binary]>=3.3.3",
+    "pwdlib[argon2]>=0.3.0",
+    "pydantic-settings>=2.12.0",
+    "pyjwt>=2.10.1",
+    "sqlalchemy>=2.0.45",
+]
+
+[project.scripts]
+vid-18 = "vid_18:main"
+
+[build-system]
+requires = ["uv_build>=0.13.3,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "moto[s3]>=5.2.7",
+    "pytest>=9.2.0",
+]
