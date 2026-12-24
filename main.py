@@ -50,7 +50,19 @@ async def health_check(db: Annotated[AsyncSession, Depends(get_db)]):
         ) from exc
     return {"status": "healthy"}
 
+@app.get("/health/ready")
+async def readiness_check():
+    try:
+        async with engine.connect() as connection:
+            await connection.execute(text("SELECT 1"))
 
+        return {"status": "ready"}
+
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Database unavailable",
+        )
 
 # ── HTML ROUTES ───────────────────────────────
 
