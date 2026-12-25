@@ -336,7 +336,7 @@ async def populate() -> None:
                             "file": (
                                 image_name,
                                 image_path.read_bytes(),
-                                "image/png",
+                                "image/jpeg",
                             ),
                         },
                         headers={"Authorization": f"Bearer {token}"},
