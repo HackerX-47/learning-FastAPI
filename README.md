@@ -117,16 +117,28 @@ The final application became publicly accessible through:
 
 # 2. SERVER INFRASTRUCTURE
 
-```mermaid
-flowchart TD
-    U["Internet / User browser"] -.->|DNS lookup| D["DuckDNS<br/>blawg.duckdns.org"]
-    U -->|HTTPS :443| N
-    subgraph EC2["AWS EC2 · ap-south-1 · t3.small · Ubuntu 26.04.1 LTS"]
-        N["Nginx<br/>Reverse proxy · TLS · /static/"] -->|127.0.0.1:8000| V["Uvicorn"]
-        V -->|ASGI| F["FastAPI<br/>user hckrx"]
-        F -->|SQLAlchemy| P[("PostgreSQL<br/>blog_db")]
-    end
-    F -->|IAM role| S[("Amazon S3<br/>back-in-black · us-east-1")]
+```text
+ Internet / User browser - - DNS lookup - -> DuckDNS (blawg.duckdns.org)
+            |
+            | HTTPS :443
+            v
++-- AWS EC2 | ap-south-1 | t3.small | Ubuntu 26.04.1 +
+|                                                    |
+|   Nginx  (reverse proxy, TLS, serves /static/)     |
+|           |                                        |
+|           | 127.0.0.1:8000                         |
+|           v                                        |
+|   Uvicorn                                          |
+|           |                                        |
+|           | ASGI                                   |
+|           v                                        |
+|   FastAPI  (user: hckrx) --------------------------|--- IAM role ---> Amazon S3
+|           |                                        |                  (back-in-black, us-east-1)
+|           | SQLAlchemy                             |
+|           v                                        |
+|   PostgreSQL  (blog_db)                            |
+|                                                    |
++----------------------------------------------------+
 ```
 
 *DuckDNS only resolves the domain name; web traffic does not pass through it.*
@@ -395,17 +407,6 @@ Enabled through:
 
 ## 5.3 Request Flow
 
-```mermaid
-flowchart LR
-    B["Browser"] -->|HTTPS| N["Nginx"]
-    N -->|HTTP 127.0.0.1:8000| U["Uvicorn"]
-    U -->|ASGI| F["FastAPI"]
-    N -->|/static/| S["Static files"]
-```
-
-<details>
-<summary>Text version of the diagram</summary>
-
 ```text
                  INTERNET
                      |
@@ -437,8 +438,6 @@ flowchart LR
                             |
                        PostgreSQL
 ```
-
-</details>
 
 ## 5.4 Reverse Proxy
 
@@ -1659,16 +1658,6 @@ Automated database backups will be implemented during the Docker deployment.
 
 Planned architecture:
 
-**Planned, not yet implemented:**
-
-```mermaid
-flowchart LR
-    A[("PostgreSQL<br/>Docker container")] -.-> B["Scheduled backup job"] -.-> C["pg_dump"] -.-> D["Compression"] -.-> E[("AWS S3")]
-```
-
-<details>
-<summary>Text version of the diagram</summary>
-
 ```text
 PostgreSQL Container
         |
@@ -1684,8 +1673,6 @@ PostgreSQL Container
         |
    AWS S3 Storage
 ```
-
-</details>
 
 Planned features:
 
